@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trendline — подборка интересных товаров</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --purple-1: #7C6FE0;
+            --purple-2: #5B4FCF;
+            --purple-3: #4338A8;
+            --panel: #F4F3FB;
+            --card: #FFFFFF;
+            --ink: #2B2A3D;
+            --ink-dim: #7A7889;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(160deg, var(--purple-1) 0%, var(--purple-2) 55%, var(--purple-3) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 3rem 1.2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .decor {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 0;
+        }
+
+        .decor--1 {
+            width: 420px;
+            height: 420px;
+            left: -160px;
+            bottom: -160px;
+        }
+
+        .decor--2 {
+            width: 260px;
+            height: 260px;
+            left: -80px;
+            bottom: -40px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .decor--3 {
+            width: 180px;
+            height: 180px;
+            right: -60px;
+            top: -60px;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .panel {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: var(--panel);
+            border-radius: 28px;
+            padding: 2.4rem 1.6rem 2rem;
+            box-shadow: 0 30px 60px rgba(35, 25, 90, 0.35);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        .brand span {
+            color: var(--purple-2);
+        }
+
+        .subtitle {
+            margin-top: 0.5rem;
+            color: var(--ink-dim);
+            font-size: 0.98rem;
+            line-height: 1.4;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cards {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 0.85rem 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(35, 25, 90, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(35, 25, 90, 0.14);
+        }
+
+        .card:focus-visible {
+            outline: 2px solid var(--purple-2);
+            outline-offset: 2px;
+        }
+
+        .icon {
+            flex: 0 0 auto;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .icon--instagram {
+            background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 35%, #d6249f 60%, #285AEB 100%);
+        }
+
+        .icon--telegram {
+            background: #2AABEE;
+        }
+
+        .icon--youtube {
+            background: #FF0000;
+        }
+
+        .icon--tiktok {
+            background: #010101;
+        }
+
+        .icon--facebook {
+            background: #1877F2;
+        }
+
+        .icon--pinterest {
+            background: #E60023;
+        }
+
+        .icon--x {
+            background: #000000;
+        }
+
+        .text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .platform {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .sub {
+            font-size: 0.86rem;
+            color: var(--ink-dim);
+            margin-top: 2px;
+        }
+
+        .arrow {
+            flex: 0 0 auto;
+            color: var(--ink-dim);
+            font-size: 1.2rem;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .card:hover .arrow {
+            transform: translateX(4px);
+            color: var(--purple-2);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.78rem;
+            color: var(--ink-dim);
+        }
+
+        @media (max-width:380px) {
+            .brand {
+                font-size: 1.7rem;
+            }
+
+            .sub {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decor decor--1"></div>
+    <div class="decor decor--2"></div>
+    <div class="decor decor--3"></div>
+
+    <div class="panel">
+        <header>
+            <h1 class="brand">Trend<span>line</span></h1>
+            <p class="subtitle">Подписывайтесь на другие соцсети и будьте в курсе трендовых товаров</p>
+        </header>
+
+        <nav class="cards" aria-label="Ссылки на соцсети">
+
+            <a class="card" href="https://www.youtube.com/@trendline777" target="_blank" rel="noopener">
+                <span class="icon icon--youtube" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="#fff">
+                        <path d="M9.5 8.3v7.4l6.5-3.7z" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">YouTube</p>
+                    <span class="sub">Обзоры и распаковки</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="https://www.tiktok.com/@trendline_kz" target="_blank" rel="noopener">
+                <span class="icon icon--tiktok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+                        <path d="M13 3v11.2a3.3 3.3 0 1 1-2.3-3.15" />
+                        <path d="M13 3c.4 2.4 2.2 4.1 4.6 4.3" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">TikTok</p>
+                    <span class="sub">Находки дня</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="https://www.instagram.com/trendline.kz2026/" target="_blank" rel="noopener">
+                <span class="icon icon--instagram" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">Instagram</p>
+                    <span class="sub">Закулисье и сторис</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="https://www.pinterest.com/trendline_kz/" target="_blank" rel="noopener">
+                <span class="icon icon--pinterest" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9.5 18c1-3 1.5-6 2.2-8.7a2.3 2.3 0 1 1 4.3 1.6c-.5 1.9-2 3.4-3.9 3.1" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">Pinterest</p>
+                    <span class="sub">Доски идей</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="https://www.facebook.com/profile.php?id=61593416071293" target="_blank"
+                rel="noopener">
+                <span class="icon icon--facebook" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="#fff">
+                        <path
+                            d="M13.8 9h-1.6c-.6 0-1 .5-1 1.1V11h2.6l-.4 2.2h-2.2V19h-2.2v-5.8H9v-2.2h1v-1.3c0-1.6 1-2.9 2.7-2.9h1.9z" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">Facebook</p>
+                    <span class="sub">Сообщество и акции</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="https://t.me/markets_gid" target="_blank" rel="noopener">
+                <span class="icon icon--telegram" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="#fff">
+                        <path d="M6.5 12.2l10-4.4-2.2 9.7-3.3-2.5-1.7 1.8-.4-3z" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">Telegram</p>
+                    <span class="sub">Быстрые ссылки на товары</span>
+                </span>
+                <span class="arrow">→</span>
+            </a>
+
+            <!-- <a class="card" href="" target="_blank" rel="noopener">
+                <span class="icon icon--x" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </span>
+                <span class="text">
+                    <p class="platform">X</p>
+                    <span class="sub">Новости и треды</span>
+                </span>
+                <span class="arrow">→</span> -->
+            </a>
+
+        </nav>
+
+        <footer>© 2026 Trendline — вещи, которые стоит увидеть</footer>
+    </div>
+
+</body>
+
+</html>
